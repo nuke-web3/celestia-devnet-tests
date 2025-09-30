@@ -1,0 +1,27 @@
+[package]
+name = "celestia-txclient-e2e"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0"
+dotenvy = "0.15"
+hex = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+tokio = { version = "1", features = [
+  "macros",
+  "rt-multi-thread",
+  "time",
+  "process",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+which = "8"
+
+# gRPC + Celestia
+celestia-grpc = "0.8"
+celestia-proto = "0.10"
+celestia-types = "0.16"
+
+# Keys/crypto
+k256 = { version = "0.13", features = ["ecdsa"] }
